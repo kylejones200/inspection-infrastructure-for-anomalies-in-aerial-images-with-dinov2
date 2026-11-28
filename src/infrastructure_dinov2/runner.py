@@ -7,7 +7,7 @@ import logging
 import sys
 from pathlib import Path
 
-import signalplot
+import matplotlib.pyplot as plt
 
 from infrastructure_dinov2.config import load_config
 from infrastructure_dinov2.paths import DEFAULT_CONFIG_PATH
@@ -16,6 +16,8 @@ from infrastructure_dinov2.plots import (
     create_main_visualization,
     create_performance_metrics_visualization,
 )
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 
 def _configure_logging(level: str) -> None:
@@ -39,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
     config = load_config(args.config)
     _configure_logging(config.logging_level)
     logger = logging.getLogger(__name__)
-    signalplot.apply(font_family=config.font_family)
+    plt.rcParams["font.family"] = config.font_family
     logger.info("Infrastructure inspection — DINOv2 visualizations")
     paths = [
         create_main_visualization(config),
